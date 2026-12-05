@@ -1,12 +1,5 @@
-# This file should contain all the record creation needed to seed the
-# database with its default values.
-# The data can then be loaded with the rake db:seed (or created
-# alongside the db with db:setup).
-#
-# Examples:
-#
-#   cities = City.create([{ name: 'Chicago' }, { name: 'Copenhagen' }])
-#   Mayor.create(name: 'Emanuel', city: cities.first)
-
-Page.create([{name: 'ページ1', title: 'タイトル1'},
-             {name: 'ページ2', title: 'タイトル2'}])
+# ページの初期データを登録する。
+# 同じ名前のページがあれば作らないので、何度実行してもよい。
+[ { name: "ページ1", title: "タイトル1" }, { name: "ページ2", title: "タイトル2" } ].each do |attributes|
+  Page.find_or_create_by!(name: attributes[:name]) { |page| page.title = attributes[:title] }
+end
